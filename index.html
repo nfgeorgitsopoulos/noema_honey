@@ -138,16 +138,22 @@ function radiusSvg(area, km){
 function brandBlocks(b){
   var h = '';
   if (b.about) {
-    h += '<div class="card"><h2>Ποιοι είμαστε</h2><p>' + esc(b.about) + '</p></div>';
+    var paras = String(b.about).split(/\n\s*\n/).filter(function(t){ return t.trim(); });
+    h += '<div class="card"><h2>Ποιος είμαι</h2>' +
+      paras.map(function(t){ return '<p>' + esc(t.trim()) + '</p>'; }).join('') + '</div>';
   }
   var ls = (b.links || []).filter(function(x){ return x && x.url; });
   if (ls.length || b.registry) {
     h += '<div class="card"><h2>Επικοινωνία</h2>';
     if (ls.length) {
       h += '<div class="links">' + ls.map(function(x){
-        var href = /^(https?:|mailto:)/.test(x.url) ? x.url
-                 : (x.url.indexOf('@') > 0 ? 'mailto:' + x.url : 'https://' + x.url);
-        return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(x.label) + '</a>';
+        var u = String(x.url).trim(), href;
+        if (/^(https?:|mailto:|tel:)/.test(u)) href = u;
+        else if (u.indexOf('@') > 0) href = 'mailto:' + u;
+        else if (/^[+\d][\d\s()\-]{7,}$/.test(u)) href = 'tel:' + u.replace(/[^+\d]/g, '');
+        else href = 'https://' + u;
+        var ext = href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '';
+        return '<a href="' + esc(href) + '"' + ext + '>' + esc(x.label) + '</a>';
       }).join('') + '</div>';
     }
     if (b.registry) {
