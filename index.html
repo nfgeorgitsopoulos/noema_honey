@@ -210,7 +210,7 @@ function renderLot(d, lot){
   /* Τοποθεσία */
   if (lot.area) {
     h += '<div class="card"><h2>Πού παράχθηκε</h2><div class="mapbox">' +
-      radiusSvg(lot.area, lot.radiusKm);
+      (lot.map ? '' : radiusSvg(lot.area, lot.radiusKm));
     if (lot.map) {
       h += '<img class="geomap" src="' + esc(lot.map) + '" loading="lazy" ' +
            'alt="Χάρτης της ευρύτερης περιοχής ' + esc(lot.area) + '">';
@@ -218,8 +218,9 @@ function renderLot(d, lot){
             ? esc(lot.mapCredit)
             : 'Χάρτης: © OpenStreetMap contributors') + '</p>';
     }
-    h += '<p class="tiny muted" style="text-align:center">Δείχνουμε την περιοχή και τη ζώνη μέσα ' +
-      'στην οποία κινούνται τα μελίσσια, όχι το ακριβές σημείο των κυψελών.</p>' +
+    h += '<p class="tiny muted" style="text-align:center">' +
+      esc(lot.mapCaption || 'Δείχνουμε την περιοχή και τη ζώνη μέσα στην οποία κινούνται τα ' +
+          'μελίσσια, όχι το ακριβές σημείο των κυψελών.') + '</p>' +
       '</div></div>';
   }
 
