@@ -170,7 +170,7 @@ function brandBlocks(b){
 
 function renderLot(d, lot){
   var b = d.brand || {};
-  var title = [lot.product, lot.variety].filter(Boolean).join(' · ');
+  var title = lot.apiary || lot.area || (b.name || '');
   var h = '<header>' + logoImg(b) +
     '<h1>' + esc(title) + '</h1>' +
     (b.tagline ? '<p class="sub">' + esc(b.tagline) + '</p>' : '') +
@@ -179,6 +179,8 @@ function renderLot(d, lot){
 
   /* Τα βασικά */
   var rows = [];
+  if (lot.product) rows.push(['Προϊόν', esc(lot.product)]);
+  if (lot.variety) rows.push(['Ποικιλία', esc(lot.variety)]);
   if (lot.harvest) rows.push(['Ημερομηνία τρύγου', longDate(lot.harvest)]);
   if (lot.area) rows.push(['Περιοχή', esc(lot.area)]);
   if (lot.hives) rows.push(['Κυψέλες που συνεισέφεραν', esc(lot.hives)]);
@@ -282,7 +284,8 @@ fetch('lots.json?v=' + Date.now()).then(function(r){
     return String(l.code).toLowerCase() === code.toLowerCase();
   })[0];
   if (!lot) { show(renderIndex(d, code)); return; }
-  document.title = (d.brand && d.brand.name ? d.brand.name + ' — ' : '') + 'Παρτίδα ' + lot.code;
+  document.title = (d.brand && d.brand.name ? d.brand.name + ' — ' : '') +
+    [lot.product, lot.variety].filter(Boolean).join(' ') + ', παρτίδα ' + lot.code;
   show(renderLot(d, lot));
 }).catch(function(){
   show('<header><h1>Κάτι πήγε στραβά</h1>' +
