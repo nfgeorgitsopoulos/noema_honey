@@ -25,10 +25,10 @@
     -webkit-text-size-adjust:100%; padding:0 0 48px;
   }
   .wrap{max-width:640px;margin:0 auto;padding:0 20px}
-  header{padding:40px 0 24px;text-align:center}
-  .mark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-  .mark svg{width:26px;height:26px}
-  h1{font-size:30px;line-height:1.2;margin:18px 0 6px;letter-spacing:-.01em}
+  header{padding:36px 0 24px;text-align:center}
+  .logo{display:block;margin:0 auto;height:132px;width:auto}
+  @media (prefers-color-scheme: dark){ .logo{filter:brightness(1.38) saturate(1.05)} }
+  h1{font-size:30px;line-height:1.2;margin:22px 0 6px;letter-spacing:-.01em}
   .sub{color:var(--muted);margin:0;font-size:15px}
   .lotbadge{display:inline-block;margin-top:16px;padding:7px 16px;border-radius:999px;
     background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;
@@ -53,6 +53,10 @@
   @media (prefers-color-scheme: dark){ .tag.obs{background:rgba(120,200,160,.14);color:#84C9A4} }
   .mapbox{display:flex;flex-direction:column;align-items:center;gap:14px}
   .mapbox svg{width:100%;max-width:300px;height:auto}
+  .geomap{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  @media (prefers-color-scheme: dark){ .geomap{filter:brightness(.88) contrast(1.04)} }
+  .credit{font-size:11.5px;color:var(--muted);text-align:center;margin:-6px 0 0}
+  .credit a{color:inherit}
   p{margin:0 0 12px}
   p:last-child{margin-bottom:0}
   .muted{color:var(--muted)}
@@ -107,10 +111,9 @@ function param(){
   return m ? decodeURIComponent(m[1]).trim() : '';
 }
 
-var LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
-  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M12 3c2.6 0 4.7 2.1 4.7 4.7 0 3.4-4.7 9.3-4.7 9.3S7.3 11.1 7.3 7.7C7.3 5.1 9.4 3 12 3Z"/>' +
-  '<circle cx="12" cy="7.5" r="1.9"/><path d="M7 20.5h10"/></svg>';
+function logoImg(b){
+  return '<img class="logo" src="logo.png" alt="' + esc(b && b.name ? b.name : 'Noema Honey') + '">';
+}
 
 /* Σχηματική απεικόνιση ακτίνας βοσκής. Δεν είναι χάρτης και δεν δείχνει σημείο. */
 function radiusSvg(area, km){
@@ -168,8 +171,7 @@ function brandBlocks(b){
 function renderLot(d, lot){
   var b = d.brand || {};
   var title = [lot.product, lot.variety].filter(Boolean).join(' · ');
-  var h = '<header>' +
-    '<span class="mark">' + LOGO + esc(b.name || '') + '</span>' +
+  var h = '<header>' + logoImg(b) +
     '<h1>' + esc(title) + '</h1>' +
     (b.tagline ? '<p class="sub">' + esc(b.tagline) + '</p>' : '') +
     '<span class="lotbadge">Παρτίδα ' + esc(lot.code) + '</span>' +
@@ -208,8 +210,15 @@ function renderLot(d, lot){
   /* Τοποθεσία */
   if (lot.area) {
     h += '<div class="card"><h2>Πού παράχθηκε</h2><div class="mapbox">' +
-      radiusSvg(lot.area, lot.radiusKm) +
-      '<p class="tiny muted" style="text-align:center">Δείχνουμε την περιοχή και τη ζώνη μέσα ' +
+      radiusSvg(lot.area, lot.radiusKm);
+    if (lot.map) {
+      h += '<img class="geomap" src="' + esc(lot.map) + '" loading="lazy" ' +
+           'alt="Χάρτης της ευρύτερης περιοχής ' + esc(lot.area) + '">';
+      h += '<p class="credit">' + (lot.mapCredit
+            ? esc(lot.mapCredit)
+            : 'Χάρτης: © OpenStreetMap contributors') + '</p>';
+    }
+    h += '<p class="tiny muted" style="text-align:center">Δείχνουμε την περιοχή και τη ζώνη μέσα ' +
       'στην οποία κινούνται τα μελίσσια, όχι το ακριβές σημείο των κυψελών.</p>' +
       '</div></div>';
   }
@@ -234,8 +243,7 @@ function renderLot(d, lot){
 
 function renderIndex(d, unknown){
   var b = d.brand || {};
-  var h = '<header>' +
-    '<span class="mark">' + LOGO + esc(b.name || '') + '</span>' +
+  var h = '<header>' + logoImg(b) +
     '<h1>Παρτίδες</h1>' +
     '<p class="sub">Βρες τον κωδικό παρτίδας στο βάζο σου και διάλεξέ τον από τη λίστα.</p>' +
     '</header>';
