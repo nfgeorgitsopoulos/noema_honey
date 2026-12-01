@@ -24,8 +24,8 @@
     {
       "code": "2026-01",
       "apiary": "Μελισσοκομείο Γαλατσίου",
-      "product": "Μέλι",
-      "variety": "Θυμάρι",
+      "product": "Ανθόμελο",
+      "dominant": "Θυμάρι",
       "harvest": "2026-07-10",
       "area": "Γαλάτσι, Αττική",
       "radiusKm": 2,
@@ -122,6 +122,7 @@
           "source": "εκτίμηση"
         }
       ],
+      "treatment": "Καμία θεραπεία των μελισσιών κατά το διάστημα συλλογής.",
       "note": "",
       "map": "maps/galatsi.jpg",
       "mapCredit": "Χάρτης: © OpenStreetMap contributors",

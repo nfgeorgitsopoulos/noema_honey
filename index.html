@@ -10,11 +10,15 @@
   :root{
     --bg:#F7F1E4; --surface:#FFFDF8; --line:#E5D9C2;
     --ink:#2A2419; --muted:#7A6F5C; --accent:#A35F00; --accent-soft:#F6E6CB;
-    --ok:#2F6B4F; --shadow:0 1px 2px rgba(42,36,25,.05), 0 8px 24px rgba(42,36,25,.06);
+    --ok:#2F6B4F; --ok-soft:rgba(47,107,79,.12);
+    --shadow:0 1px 2px rgba(42,36,25,.05), 0 8px 24px rgba(42,36,25,.06);
+    --nc:40%;      /* πλάτος στήλης ονομάτων στο διάγραμμα */
+    --gg:10px;     /* κενό ανάμεσα σε όνομα και μπάρα */
   }
   @media (prefers-color-scheme: dark){
     :root{ --bg:#17150F; --surface:#201D15; --line:#3A3425;
            --ink:#F2EADA; --muted:#A79B84; --accent:#E39A3B; --accent-soft:#3A2A12;
+           --ok:#84C9A4; --ok-soft:rgba(120,200,160,.14);
            --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); }
   }
   *{box-sizing:border-box}
@@ -25,43 +29,107 @@
     -webkit-text-size-adjust:100%; padding:0 0 48px;
   }
   .wrap{max-width:640px;margin:0 auto;padding:0 20px}
-  header{padding:36px 0 24px;text-align:center}
-  .logo{display:block;margin:0 auto;height:132px;width:auto}
+
+  /* ---------- κεφαλίδα ---------- */
+  header{padding:36px 0 20px;text-align:center}
+  .logo{display:block;margin:0 auto;height:120px;width:auto}
   @media (prefers-color-scheme: dark){ .logo{filter:brightness(1.38) saturate(1.05)} }
-  h1{font-size:30px;line-height:1.2;margin:22px 0 6px;letter-spacing:-.01em}
-  .sub{color:var(--muted);margin:0;font-size:15px}
-  .lotbadge{display:inline-block;margin-top:16px;padding:7px 16px;border-radius:999px;
-    background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;
-    letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  h1{font-size:32px;line-height:1.15;margin:20px 0 4px;letter-spacing:-.015em}
+  .sub{color:var(--muted);margin:0;font-size:15.5px}
+  .hmeta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    gap:8px 10px;margin-top:16px}
+  .hplace{font-size:14px;color:var(--muted)}
+  .lotbadge{display:inline-block;padding:6px 14px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13.5px;
+    letter-spacing:.05em;font-variant-numeric:tabular-nums}
+
+  /* ---------- κάρτες ---------- */
   .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;
     padding:22px;margin:16px 0;box-shadow:var(--shadow)}
   h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
-    margin:0 0 14px;font-weight:700}
-  dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:baseline}
-  dt{color:var(--muted);font-size:14px}
-  dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
-  ul.blooms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-  ul.blooms li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
-    padding-bottom:9px;border-bottom:1px solid var(--line)}
-  ul.blooms li:last-child{border-bottom:none;padding-bottom:0}
-  .pname{font-weight:600;flex:1 1 auto;min-width:0}
-  .pper{color:var(--muted);font-size:12.5px;text-align:right;flex:0 1 auto;min-width:0}
-  .tag{display:inline-block;margin-left:7px;padding:2px 8px;border-radius:999px;font-size:11px;
-    font-weight:700;letter-spacing:.04em;vertical-align:1px;
-    background:var(--accent-soft);color:var(--accent)}
-  .tag.obs{background:rgba(47,107,79,.12);color:var(--ok)}
-  @media (prefers-color-scheme: dark){ .tag.obs{background:rgba(120,200,160,.14);color:#84C9A4} }
-  .mapbox{display:flex;flex-direction:column;align-items:center;gap:14px}
-  .mapbox svg{width:100%;max-width:300px;height:auto}
-  .geomap{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
-  @media (prefers-color-scheme: dark){ .geomap{filter:brightness(.88) contrast(1.04)} }
-  .credit{font-size:11.5px;color:var(--muted);text-align:center;margin:-6px 0 0}
-  .credit a{color:inherit}
-  p{margin:0 0 12px}
-  p:last-child{margin-bottom:0}
+    margin:0 0 16px;font-weight:700}
+  p{margin:0 0 12px} p:last-child{margin-bottom:0}
   .muted{color:var(--muted)}
   .small{font-size:14px}
   .tiny{font-size:12.5px;line-height:1.5}
+
+  /* ---------- πλέγμα 2×2 ---------- */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+  .fact{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .fact .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);font-weight:700}
+  .fact .v{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+  .fact .s{font-size:12.5px;color:var(--muted);line-height:1.3}
+
+  /* ---------- χρονογραμμή ---------- */
+  .tl{list-style:none;margin:0;padding:0 0 0 24px;position:relative}
+  .tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;
+    width:2px;background:var(--line)}
+  .tl li{position:relative;padding:0 0 14px}
+  .tl li:last-child{padding-bottom:0}
+  .tl .dot{position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 0 3px var(--surface)}
+  .tl .t{font-weight:700;font-size:15px;display:block}
+  .tl .d{font-size:13.5px;color:var(--muted)}
+  .tl li.span{padding:2px 0 16px}
+  .tl li.span .d{font-size:12.5px;font-style:italic}
+  .okline{display:flex;gap:9px;align-items:flex-start;margin-top:16px;padding:12px 14px;
+    border-radius:12px;background:var(--ok-soft);color:var(--ok);
+    font-size:13.5px;line-height:1.45;font-weight:600}
+  .okline svg{flex-shrink:0;margin-top:2px}
+
+  /* ---------- διάγραμμα ανθοφορίας ---------- */
+  .glegend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);
+    margin:0 0 10px}
+  .gsw{width:16px;height:12px;border-radius:3px;background:var(--accent);opacity:.13;
+    border:1px solid var(--accent);flex-shrink:0}
+  .gbody{position:relative}
+  .ggrid{position:absolute;left:calc(var(--nc) + var(--gg));right:0;top:0;bottom:0;
+    pointer-events:none}
+  .gline{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+  .gband{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.09;
+    border-left:1px solid var(--accent);border-right:1px solid var(--accent)}
+  .grow{display:grid;grid-template-columns:var(--nc) 1fr;gap:var(--gg);
+    align-items:center;padding:5px 0;position:relative}
+  .gname{font-size:13.5px;line-height:1.3;min-width:0;
+    hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  .gname.dom{font-weight:700}
+  .gbar{position:relative;height:15px;min-width:0}
+  .gb{position:absolute;top:3px;height:9px;border-radius:5px;
+    background:var(--muted);opacity:.22}
+  .gb.on{opacity:.75;top:2px;height:11px;border-radius:6px}
+  .gb.dom{background:var(--accent);opacity:.3}
+  .gb.dom.on{opacity:1}
+  .gtext{font-size:12px;color:var(--muted);line-height:1.3}
+  .gaxis{display:grid;margin-left:calc(var(--nc) + var(--gg));margin-top:4px;
+    border-top:1px solid var(--line);padding-top:5px}
+  .gaxis span{font-size:10.5px;color:var(--muted);text-align:center;
+    white-space:nowrap;overflow:hidden}
+  .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
+    font-size:10.5px;font-weight:700;letter-spacing:.03em;vertical-align:1px;
+    background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .tag.obs{background:var(--ok-soft);color:var(--ok)}
+
+  /* ---------- χάρτης ---------- */
+  .mapbox{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .mapbox svg{width:100%;max-width:300px;height:auto}
+  .geomap{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  @media (prefers-color-scheme: dark){
+    .geomap{filter:brightness(.88) contrast(1.04)}
+    .gband{opacity:.15} .gb{opacity:.3}
+  }
+  .credit{font-size:11.5px;color:var(--muted);text-align:center;margin:-6px 0 0}
+
+  /* ---------- ποιος είμαι ---------- */
+  details.more{margin-top:10px}
+  details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14.5px;
+    list-style:none;display:inline-flex;align-items:center;gap:5px}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:"▾";font-size:12px}
+  details.more[open] summary::after{content:"▴"}
+  details.more > p:first-of-type{margin-top:12px}
+
+  /* ---------- επικοινωνία ---------- */
   .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
   .links a{flex:1 1 140px;text-align:center;text-decoration:none;color:var(--ink);
     border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;
@@ -72,8 +140,11 @@
   .idblock div{display:flex;flex-direction:column;gap:1px}
   .idblock span{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
   .idblock b{font-size:15px;font-variant-numeric:tabular-nums}
-  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;line-height:1.7}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;line-height:1.8}
   footer a{color:var(--muted)}
+  footer .ap{display:block;font-weight:600;color:var(--ink);font-size:14px}
+
   .lotlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
   .lotlist a{display:flex;justify-content:space-between;align-items:center;gap:14px;
     text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);
@@ -89,8 +160,11 @@
 </div>
 
 <script>
-var MON = ['Ιανουαρίου','Φεβρουαρίου','Μαρτίου','Απριλίου','Μαΐου','Ιουνίου',
-           'Ιουλίου','Αυγούστου','Σεπτεμβρίου','Οκτωβρίου','Νοεμβρίου','Δεκεμβρίου'];
+var MON  = ['Ιανουαρίου','Φεβρουαρίου','Μαρτίου','Απριλίου','Μαΐου','Ιουνίου',
+            'Ιουλίου','Αυγούστου','Σεπτεμβρίου','Οκτωβρίου','Νοεμβρίου','Δεκεμβρίου'];
+var MONS = ['Ιαν','Φεβ','Μαρ','Απρ','Μαΐ','Ιουν','Ιουλ','Αυγ','Σεπ','Οκτ','Νοε','Δεκ'];
+/* χωρίς τόνους, για αναγνώριση κειμένου */
+var MONK = ['ιαν','φεβ','μαρ','απρ','μαι','ιουν','ιουλ','αυγ','σεπ','οκτ','νοε','δεκ'];
 
 function esc(v){
   return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
@@ -108,16 +182,187 @@ function shortDate(s){
   var p = String(s).split('-');
   return p.length === 3 ? Number(p[2]) + '/' + Number(p[1]) + '/' + p[0] : esc(s);
 }
+function dparts(s){ var p = String(s || '').split('-'); return p.length === 3 ? p : null; }
+function daysBetween(a, z){
+  var x = dparts(a), y = dparts(z); if (!x || !y) return null;
+  var d1 = Date.UTC(+x[0], +x[1] - 1, +x[2]), d2 = Date.UTC(+y[0], +y[1] - 1, +y[2]);
+  return Math.round((d2 - d1) / 86400000);
+}
+/* εύρος τρύγου σε κείμενο: «10–12 Ιουλίου 2026» ή μία ημερομηνία */
+function harvestText(lot, shortMonth){
+  var a = dparts(lot.harvest); if (!a) return '';
+  var z = dparts(lot.harvestEnd);
+  var M = shortMonth ? MONS : MON;
+  if (!z) return (+a[2]) + ' ' + M[+a[1] - 1] + (shortMonth ? '' : ' ' + a[0]);
+  if (a[0] === z[0] && a[1] === z[1])
+    return (+a[2]) + '–' + (+z[2]) + ' ' + M[+a[1] - 1] + (shortMonth ? '' : ' ' + a[0]);
+  return (+a[2]) + ' ' + M[+a[1] - 1] + ' – ' + (+z[2]) + ' ' + M[+z[1] - 1] +
+         (shortMonth ? '' : ' ' + z[0]);
+}
 function param(){
   var m = location.search.match(/[?&]p=([^&]+)/);
   return m ? decodeURIComponent(m[1]).trim() : '';
 }
-
 function logoImg(b){
   return '<img class="logo" src="logo.png" alt="' + esc(b && b.name ? b.name : 'Noema Honey') + '">';
 }
+/* το κυρίαρχο φυτό· το variety μένει ως εφεδρικό για παλιές παρτίδες */
+function domOf(lot){ return lot.dominant || lot.variety || ''; }
 
-/* Σχηματική απεικόνιση ακτίνας βοσκής. Δεν είναι χάρτης και δεν δείχνει σημείο. */
+/* ---------- ανάγνωση περιόδου άνθησης ---------- */
+function gnorm(s){
+  return String(s || '').toLowerCase()
+    .replace(/[άΆ]/g, 'α').replace(/[έΈ]/g, 'ε').replace(/[ήΉ]/g, 'η')
+    .replace(/[ίΊϊΐ]/g, 'ι').replace(/[όΌ]/g, 'ο').replace(/[ύΎϋΰ]/g, 'υ')
+    .replace(/[ώΏ]/g, 'ω').replace(/ς/g, 'σ').trim();
+}
+/* «Μέσα Απρ» → {m:3, p:1} */
+function parsePoint(t){
+  var s = gnorm(t);
+  var p = /^αρχ/.test(s) ? 0 : /^μεσ/.test(s) ? 1 : /^τελ/.test(s) ? 2 : -1;
+  if (p < 0) return null;
+  var rest = s.replace(/^\S+\s*/, '');
+  for (var i = 0; i < 12; i++) if (rest.indexOf(MONK[i]) === 0) return {m: i, p: p};
+  return null;
+}
+/* «Μέσα Απρ → Τέλος Ιουλ» → {s, e} σε μονάδες μήνα (0 = 1 Ιανουαρίου) */
+function parsePeriod(txt){
+  var bits = String(txt || '').split(/→|->/);
+  if (bits.length < 2) return null;
+  var a = parsePoint(bits[0]), z = parsePoint(bits[1]);
+  if (!a || !z) return null;
+  return {s: a.m + a.p / 3, e: z.m + (z.p + 1) / 3};
+}
+/* ημερομηνία ISO → θέση σε μονάδες μήνα */
+function monthPos(iso){
+  var p = dparts(iso); if (!p) return null;
+  var m = +p[1] - 1, day = +p[2], dim = new Date(+p[0], m + 1, 0).getDate();
+  return m + (day - 1) / dim;
+}
+
+/* ---------- διάγραμμα ανθοφορίας ---------- */
+function bloomChart(lot){
+  var list = lot.blooms || []; if (!list.length) return '';
+  var dom = gnorm(domOf(lot));
+  var items = list.map(function(p){
+    return {name: p.name, period: p.period, source: p.source,
+            r: parsePeriod(p.period), dom: !!dom && gnorm(p.name) === dom};
+  });
+  var ok = items.filter(function(x){ return x.r; });
+
+  var win = null;
+  if (lot.window && lot.window.from && lot.window.to) {
+    var ws = monthPos(lot.window.from), we = monthPos(lot.window.to);
+    if (ws != null && we != null && we > ws) win = {s: ws, e: we};
+  }
+  if (!ok.length) return '';
+
+  var A0 = Math.floor(Math.min.apply(null, ok.map(function(x){ return x.r.s; })));
+  var A1 = Math.ceil (Math.max.apply(null, ok.map(function(x){ return x.r.e; })));
+  if (win) { A0 = Math.min(A0, Math.floor(win.s)); A1 = Math.max(A1, Math.ceil(win.e)); }
+  var N = A1 - A0; if (N < 1) return '';
+  function pct(x){ return ((x - A0) / N) * 100; }
+  function clip(a, z){ return [Math.max(a, A0), Math.min(z, A1)]; }
+
+  items.sort(function(x, y){
+    if (!x.r && !y.r) return 0;
+    if (!x.r) return 1;
+    if (!y.r) return -1;
+    return x.r.s - y.r.s;
+  });
+
+  var h = '';
+  if (win) {
+    h += '<p class="glegend"><i class="gsw"></i>Διάστημα συλλογής (' +
+         shortDate(lot.window.from) + ' – ' + shortDate(lot.window.to) + ')</p>';
+  }
+  h += '<div class="gbody"><div class="ggrid">';
+  for (var i = 1; i < N; i++) h += '<i class="gline" style="left:' + (i / N * 100) + '%"></i>';
+  if (win) {
+    var wc = clip(win.s, win.e);
+    h += '<i class="gband" style="left:' + pct(wc[0]) + '%;width:' +
+         (pct(wc[1]) - pct(wc[0])) + '%"></i>';
+  }
+  h += '</div>';
+
+  items.forEach(function(x){
+    var tag = x.source === 'καταγραφή' ? '<span class="tag obs">καταγραφή</span>'
+            : x.dom ? '<span class="tag">κυρίαρχο</span>' : '';
+    h += '<div class="grow"><div class="gname' + (x.dom ? ' dom' : '') + '">' +
+         esc(x.name) + tag + '</div>';
+    if (!x.r) {
+      h += '<div class="gtext">' + esc(x.period || '') + '</div></div>';
+      return;
+    }
+    /* η περίοδος μπορεί να περνά στο επόμενο έτος */
+    var segs = x.r.e > x.r.s ? [[x.r.s, x.r.e]] : [[x.r.s, 12], [0, x.r.e]];
+    var bar = '';
+    segs.forEach(function(sg){
+      var c = clip(sg[0], sg[1]); if (c[1] <= c[0]) return;
+      bar += '<i class="gb' + (x.dom ? ' dom' : '') + '" style="left:' + pct(c[0]) +
+             '%;width:' + (pct(c[1]) - pct(c[0])) + '%"></i>';
+      if (win) {
+        var o0 = Math.max(c[0], win.s), o1 = Math.min(c[1], win.e);
+        if (o1 > o0) bar += '<i class="gb on' + (x.dom ? ' dom' : '') + '" style="left:' +
+                            pct(o0) + '%;width:' + (pct(o1) - pct(o0)) + '%"></i>';
+      }
+    });
+    h += '<div class="gbar">' + bar + '</div></div>';
+  });
+  h += '</div>';
+
+  h += '<div class="gaxis" style="grid-template-columns:repeat(' + N + ',1fr)">';
+  for (var m = A0; m < A1; m++) h += '<span>' + MONS[((m % 12) + 12) % 12] + '</span>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- ενότητες ---------- */
+function factsCard(lot){
+  var f = [];
+  if (lot.harvest) f.push(['Τρύγος', harvestText(lot, true), dparts(lot.harvest)[0]]);
+  if (lot.hives)   f.push(['Κυψέλες', String(lot.hives), 'συνεισέφεραν']);
+  if (lot.qty)     f.push(['Ποσότητα', String(lot.qty), 'όλη η παρτίδα']);
+  if (lot.area) {
+    var a = String(lot.area).split(',');
+    f.push(['Περιοχή', a[0].trim(), (a[1] || '').trim()]);
+  }
+  if (!f.length) return '';
+  return '<div class="card"><div class="facts">' + f.map(function(x){
+    return '<div class="fact"><span class="k">' + esc(x[0]) + '</span>' +
+           '<span class="v">' + esc(x[1]) + '</span>' +
+           (x[2] ? '<span class="s">' + esc(x[2]) + '</span>' : '') + '</div>';
+  }).join('') + '</div></div>';
+}
+
+function timelineCard(lot){
+  var steps = [];
+  var w = lot.window || {};
+  if (w.from) steps.push({t: 'Έναρξη συλλογής νέκταρ', d: longDate(w.from)});
+  var days = (w.from && w.to) ? daysBetween(w.from, w.to) : null;
+  if (lot.harvest) steps.push({t: 'Τρύγος', d: harvestText(lot, false)});
+  if (lot.bottled) steps.push({t: 'Εμφιάλωση', d: longDate(lot.bottled)});
+  if (!steps.length) return '';
+
+  var h = '<div class="card"><h2>Η πορεία της παρτίδας</h2><ol class="tl">';
+  steps.forEach(function(s, i){
+    if (i === 1 && days != null && days > 0) {
+      h += '<li class="span"><span class="d">' + (days + 1) + ' ημέρες συλλογής</span></li>';
+    }
+    h += '<li><i class="dot"></i><span class="t">' + esc(s.t) + '</span>' +
+         '<span class="d">' + esc(s.d) + '</span></li>';
+  });
+  h += '</ol>';
+  if (lot.treatment) {
+    h += '<div class="okline"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" ' +
+         'stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ' +
+         'aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>' +
+         esc(lot.treatment) + '</span></div>';
+  }
+  return h + '</div>';
+}
+
+/* Σχηματική ακτίνα βοσκής· χρησιμοποιείται μόνο όταν λείπει εικόνα χάρτη. */
 function radiusSvg(area, km){
   var a = esc(area || ''), k = km || 2;
   return '<svg viewBox="0 0 300 300" role="img" aria-label="Ακτίνα βοσκής περίπου ' + k +
@@ -130,25 +375,28 @@ function radiusSvg(area, km){
       'stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 6"/>' +
     '<circle cx="150" cy="150" r="88" fill="none" stroke="var(--accent)" ' +
       'stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 7"/>' +
-    '<circle cx="150" cy="150" r="44" fill="none" stroke="var(--accent)" ' +
-      'stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 7"/>' +
     '<circle cx="150" cy="150" r="5" fill="var(--accent)"/>' +
     '<text x="150" y="176" text-anchor="middle" fill="var(--ink)" ' +
       'font-size="15" font-weight="600" font-family="inherit">' + a + '</text>' +
     '<text x="150" y="288" text-anchor="middle" fill="var(--muted)" ' +
-      'font-size="12" font-family="inherit">ακτίνα βοσκής ~' + k + ' χλμ</text>' +
-    '</svg>';
+      'font-size="12" font-family="inherit">ακτίνα βοσκής ~' + k + ' χλμ</text></svg>';
 }
 
 function brandBlocks(b){
   var h = '';
   if (b.about) {
-    var paras = String(b.about).split(/\n\s*\n/).filter(function(t){ return t.trim(); });
-    h += '<div class="card"><h2>Ποιος είμαι</h2>' +
-      paras.map(function(t){ return '<p>' + esc(t.trim()) + '</p>'; }).join('') + '</div>';
+    var ps = String(b.about).split(/\n\s*\n/).map(function(t){ return t.trim(); })
+                            .filter(Boolean);
+    h += '<div class="card"><h2>Ποιος είμαι</h2><p>' + esc(ps[0]) + '</p>';
+    if (ps.length > 1) {
+      h += '<details class="more"><summary>Διάβασε περισσότερα</summary>' +
+           ps.slice(1).map(function(t){ return '<p>' + esc(t) + '</p>'; }).join('') +
+           '</details>';
+    }
+    h += '</div>';
   }
   var ls = (b.links || []).filter(function(x){ return x && x.url; });
-  if (ls.length || b.registry) {
+  if (ls.length || b.registry || b.beekeeper) {
     h += '<div class="card"><h2>Επικοινωνία</h2>';
     if (ls.length) {
       h += '<div class="links">' + ls.map(function(x){
@@ -174,89 +422,71 @@ function brandBlocks(b){
   return h;
 }
 
+/* ---------- σελίδα παρτίδας ---------- */
 function renderLot(d, lot){
-  var b = d.brand || {};
-  var title = lot.apiary || lot.area || (b.name || '');
+  var b = d.brand || {}, dom = domOf(lot);
+
   var h = '<header>' + logoImg(b) +
-    '<h1>' + esc(title) + '</h1>' +
-    (b.tagline ? '<p class="sub">' + esc(b.tagline) + '</p>' : '') +
-    '<span class="lotbadge">Παρτίδα ' + esc(lot.code) + '</span>' +
-    '</header>';
+    '<h1>' + esc(lot.product || b.name || '') + '</h1>' +
+    (dom ? '<p class="sub">με κυρίαρχο το ' + esc(dom.toLowerCase()) + '</p>' : '') +
+    '<div class="hmeta">' +
+      (lot.area ? '<span class="hplace">' + esc(lot.area) + '</span>' : '') +
+      '<span class="lotbadge">Παρτίδα ' + esc(lot.code) + '</span>' +
+    '</div></header>';
 
-  /* Τα βασικά */
-  var rows = [];
-  if (lot.product) rows.push(['Προϊόν', esc(lot.product)]);
-  if (lot.variety) rows.push(['Ποικιλία', esc(lot.variety)]);
-  if (lot.harvest) {
-    rows.push([lot.harvestEnd ? 'Ημέρες τρύγου' : 'Ημερομηνία τρύγου',
-      lot.harvestEnd
-        ? (Number(lot.harvest.slice(8)) + '–' + longDate(lot.harvestEnd))
-        : longDate(lot.harvest)]);
-  }
-  if (lot.area) rows.push(['Περιοχή', esc(lot.area)]);
-  if (lot.hives) rows.push(['Κυψέλες που συνεισέφεραν', esc(lot.hives)]);
-  if (lot.qty) rows.push(['Μέγεθος παρτίδας', esc(lot.qty)]);
-  if (lot.window && lot.window.from && lot.window.to) {
-    rows.push(['Περίοδος συλλογής νέκταρ', shortDate(lot.window.from) + ' – ' + shortDate(lot.window.to)]);
-  }
-  h += '<div class="card"><h2>Η παρτίδα</h2><dl>' +
-    rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') +
-    '</dl></div>';
+  h += factsCard(lot);
+  h += timelineCard(lot);
 
-  /* Ανθοφορίες */
-  if ((lot.blooms || []).length) {
-    h += '<div class="card"><h2>Τι άνθιζε εκείνη την περίοδο</h2><ul class="blooms">' +
-      lot.blooms.map(function(p){
-        var tag = p.source === 'καταγραφή' ? '<span class="tag obs">καταγραφή</span>' : '';
-        return '<li><span class="pname">' + esc(p.name) + tag + '</span>' +
-               '<span class="pper">' + esc(p.period || '') + '</span></li>';
-      }).join('') +
-      '</ul><p class="tiny muted" style="margin-top:14px">Τα φυτά που ανθίζουν στην ακτίνα βοσκής ' +
-      'του μελισσοκομείου την περίοδο συλλογής, με τη συνήθη περίοδο άνθησής τους στο σημείο. ' +
-      'Όπου γράφει «καταγραφή», οι ημερομηνίες σημειώθηκαν επιτόπου εκείνη τη χρονιά. ' +
-      'Οι μέλισσες επιλέγουν μόνες τους πού θα πάνε, οπότε η λίστα δείχνει τι ήταν διαθέσιμο, ' +
-      'όχι αναλυτική σύσταση του μελιού.</p></div>';
+  var chart = bloomChart(lot);
+  if (chart) {
+    h += '<div class="card"><h2>Τι άνθιζε εκείνη την περίοδο</h2>' + chart +
+      '<p class="tiny muted" style="margin-top:16px">Κάθε μπάρα είναι η συνήθης περίοδος ' +
+      'άνθησης του φυτού μέσα στην ακτίνα βοσκής του μελισσοκομείου. Το έντονο κομμάτι είναι ' +
+      'όσο έπεσε μέσα στο διάστημα συλλογής. Όπου γράφει «καταγραφή», οι ημερομηνίες ' +
+      'σημειώθηκαν επιτόπου εκείνη τη χρονιά· αλλιώς πρόκειται για εκτίμηση. Οι μέλισσες ' +
+      'επιλέγουν μόνες τους πού θα πάνε, οπότε το διάγραμμα δείχνει τι ήταν διαθέσιμο, ' +
+      'όχι τη σύσταση του μελιού.</p></div>';
   }
 
-  /* Τοποθεσία */
   if (lot.area) {
     h += '<div class="card"><h2>Πού παράχθηκε</h2><div class="mapbox">' +
       (lot.map ? '' : radiusSvg(lot.area, lot.radiusKm));
     if (lot.map) {
       h += '<img class="geomap" src="' + esc(lot.map) + '" loading="lazy" ' +
-           'alt="Χάρτης της ευρύτερης περιοχής ' + esc(lot.area) + '">';
-      h += '<p class="credit">' + (lot.mapCredit
-            ? esc(lot.mapCredit)
-            : 'Χάρτης: © OpenStreetMap contributors') + '</p>';
+           'alt="Χάρτης της ευρύτερης περιοχής ' + esc(lot.area) + '">' +
+           '<p class="credit">' +
+           esc(lot.mapCredit || 'Χάρτης: © OpenStreetMap contributors') + '</p>';
     }
     h += '<p class="tiny muted" style="text-align:center">' +
       esc(lot.mapCaption || 'Δείχνουμε την περιοχή και τη ζώνη μέσα στην οποία κινούνται τα ' +
-          'μελίσσια, όχι το ακριβές σημείο των κυψελών.') + '</p>' +
-      '</div></div>';
+          'μελίσσια, όχι το ακριβές σημείο των κυψελών.') + '</p></div></div>';
   }
 
-  /* Καιρός ημέρας τρύγου */
   if (lot.weather && lot.weather.tmax != null) {
     var w = lot.weather, bits = [Math.round(w.tmax) + '° / ' + Math.round(w.tmin) + '°'];
     if (w.rh != null) bits.push('υγρασία ' + w.rh + '%');
     if (w.rain7 != null) bits.push('βροχή επταημέρου ' + String(w.rain7).replace('.', ',') + ' mm');
-    h += '<div class="card"><h2>Ο καιρός την ημέρα του τρύγου</h2>' +
-      '<p>' + esc(bits.join(' · ')) + '</p>' +
-      '<p class="tiny muted">Καταγράφηκε αυτόματα για τις συντεταγμένες του μελισσοκομείου. ' +
-      'Δεδομένα: Open-Meteo.</p></div>';
+    h += '<div class="card"><h2>Ο καιρός την ημέρα του τρύγου</h2><p>' + esc(bits.join(' · ')) +
+      '</p><p class="tiny muted">Καταγράφηκε αυτόματα για τις συντεταγμένες του ' +
+      'μελισσοκομείου. Δεδομένα: Open-Meteo.</p></div>';
   }
 
   if (lot.note) h += '<div class="card"><h2>Σημείωση</h2><p>' + esc(lot.note) + '</p></div>';
 
   h += brandBlocks(b);
-  h += '<footer><a href="./">Δες όλες τις παρτίδες</a></footer>';
+  h += '<footer>' + (lot.apiary ? '<span class="ap">' + esc(lot.apiary) + '</span>' : '') +
+       '<a href="./">Δες όλες τις παρτίδες</a></footer>';
   return h;
 }
 
+/* ---------- λίστα παρτίδων ---------- */
+function lotLine(l){
+  var dom = domOf(l);
+  return [l.product, dom ? 'κυρίαρχο ' + dom.toLowerCase() : ''].filter(Boolean).join(' · ');
+}
 function renderIndex(d, unknown){
   var b = d.brand || {};
-  var h = '<header>' + logoImg(b) +
-    '<h1>Παρτίδες</h1>' +
+  var h = '<header>' + logoImg(b) + '<h1>Παρτίδες</h1>' +
     '<p class="sub">Βρες τον κωδικό παρτίδας στο βάζο σου και διάλεξέ τον από τη λίστα.</p>' +
     '</header>';
   if (unknown) {
@@ -270,15 +500,13 @@ function renderIndex(d, unknown){
     h += '<div class="card"><p class="muted">Δεν υπάρχουν καταχωρισμένες παρτίδες ακόμη.</p></div>';
   } else {
     h += '<ul class="lotlist">' + lots.map(function(l){
-      var t = [l.product, l.variety].filter(Boolean).join(' · ');
       return '<a href="?p=' + encodeURIComponent(l.code) + '">' +
         '<span><span class="c">' + esc(l.code) + '</span><br>' +
-        '<span class="small">' + esc(t) + '</span></span>' +
+        '<span class="small">' + esc(lotLine(l)) + '</span></span>' +
         '<span class="small muted">' + shortDate(l.harvest) + '</span></a>';
     }).join('') + '</ul>';
   }
-  h += brandBlocks(b);
-  return h;
+  return h + brandBlocks(b);
 }
 
 function show(html){ document.getElementById('app').innerHTML = html; }
@@ -294,7 +522,7 @@ fetch('lots.json?v=' + Date.now()).then(function(r){
   })[0];
   if (!lot) { show(renderIndex(d, code)); return; }
   document.title = (d.brand && d.brand.name ? d.brand.name + ' — ' : '') +
-    [lot.product, lot.variety].filter(Boolean).join(' ') + ', παρτίδα ' + lot.code;
+    lotLine(lot) + ', παρτίδα ' + lot.code;
   show(renderLot(d, lot));
 }).catch(function(){
   show('<header><h1>Κάτι πήγε στραβά</h1>' +
